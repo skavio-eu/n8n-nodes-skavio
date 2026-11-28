@@ -1,0 +1,27 @@
+# Dependabot (proposal 2026-11-28, security task): weekly dependency PRs, minor/patch grouped.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directories:
+      - "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "05:00"
+      timezone: "Europe/Prague"
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-patch:
+        update-types: ["minor", "patch"]
+  - package-ecosystem: "github-actions"
+    directories:
+      - "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "05:00"
+      timezone: "Europe/Prague"
+    open-pull-requests-limit: 5
+    groups:
+      github_actions-minor-patch:
+        update-types: ["minor", "patch"]
