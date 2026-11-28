@@ -1,0 +1,57 @@
+{
+	"name": "n8n-nodes-skavio",
+	"version": "0.1.0",
+	"description": "n8n node for the Skavio Processing API: invoice data extraction, OCR, transcription, meeting minutes and PDF, Office and image conversion.",
+	"license": "MIT",
+	"homepage": "https://getskavio.com/integrations/n8n/?utm_source=n8n&utm_medium=community_node",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"skavio",
+		"ocr",
+		"invoice",
+		"transcription",
+		"pdf"
+	],
+	"author": {
+		"name": "Skavio",
+		"email": "support@getskavio.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/skavio-eu/n8n-nodes-skavio.git"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease",
+		"test": "npm run build && node --test test/*.test.js"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/SkavioApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Skavio/Skavio.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "0.58.8",
+		"eslint": "9.32.0",
+		"prettier": "3.6.2",
+		"release-it": "^21.1.0",
+		"typescript": "5.9.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}

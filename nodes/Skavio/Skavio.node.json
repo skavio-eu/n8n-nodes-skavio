@@ -1,0 +1,18 @@
+{
+	"node": "n8n-nodes-skavio.skavio",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Productivity", "Finance & Accounting"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/skavio-eu/n8n-nodes-skavio?tab=readme-ov-file#credentials"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/skavio-eu/n8n-nodes-skavio?tab=readme-ov-file"
+			}
+		]
+	}
+}
