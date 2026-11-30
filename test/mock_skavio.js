@@ -76,6 +76,34 @@ function start() {
         return json(res, 200, { id: j.id, status: j.status, charged_credits: done ? 3 * j.uploads.length : 0,
           result: done ? { files: resultFiles(j.op).map((name, i) => ({ name, download_path: `/v1/jobs/${j.id}/results/${i}` })) } : null });
       }
+      // products read API (Inbox na faktury, Meeting pro týmy) for the polling triggers
+      if (req.method === 'GET' && url.pathname === '/v1/inbox/documents') {
+        st.lastQuery = Object.fromEntries(url.searchParams);
+        const status = url.searchParams.get('status') || 'approved';
+        return json(res, 200, { documents: [2, 1].map((n) => ({ id: `doc_${n}`, status, supplier: 'Synthetic Supplier s.r.o.', invoice_number: `INV-${n}`,
+          currency: 'EUR', total: '121.00', items: [{ description: 'Service', quantity: 1, total: 100 }], item_count: 1, updated_at: `2026-11-28T1${n}:00:00+00:00` })) });
+      }
+      if (req.method === 'GET' && url.pathname === '/v1/meeting-minutes') {
+        st.lastQuery = Object.fromEntries(url.searchParams);
+        return json(res, 200, { meetings: [{ id: 'mj_1', name: 'Weekly sync', summary: 'Budget agreed.', decisions: ['Hire 2 developers'],
+          action_items: ['Anna: job ad by Friday', 'Bob: QA plan'], action_items_text: 'Anna: job ad by Friday\nBob: QA plan', updated_at: '2026-11-28T10:00:00+00:00' }] });
+      }
+      // new products (Domain Watch, accounting package, Maya e-mail) – web-utilities #38
+      if (req.method === 'GET' && url.pathname === '/v1/domain-watch/checks') {
+        st.lastQuery = Object.fromEntries(url.searchParams);
+        return json(res, 200, { checks: [{ id: 42, domain_id: 7, domain: 'example.com', source: 'schedule', fails: 1, warns: 1, failing_checks: ['dmarc'],
+          warning_checks: ['ssl_expiry'], problems_text: 'dmarc, ssl_expiry', checked_at: '2026-11-29T08:00:00+00:00' }] });
+      }
+      if (req.method === 'GET' && url.pathname === '/v1/accounting/documents') {
+        st.lastQuery = Object.fromEntries(url.searchParams);
+        return json(res, 200, { documents: [{ id: 'ad_1', status: url.searchParams.get('status') || 'approved', client_id: url.searchParams.get('client_id') || 'cl_1',
+          client_name: 'Bakery LLC', accounting_system: 'quickbooks', supplier: 'Flour Inc', total: '49.90', currency: 'USD', updated_at: '2026-11-29T09:00:00+00:00' }] });
+      }
+      if (req.method === 'GET' && url.pathname === '/v1/maya-mail/messages') {
+        st.lastQuery = Object.fromEntries(url.searchParams);
+        return json(res, 200, { messages: [{ id: 'mm_1', status: url.searchParams.get('status') || 'drafted', mailbox: 'office@example.com',
+          subject: 'Opening hours?', summary: 'Asks for opening hours.', draft_body: 'We are open 9-12.', updated_at: '2026-11-29T10:00:00+00:00' }] });
+      }
       return json(res, 404, { detail: 'not found' });
     }),
     listen((req, res) => { // storage
