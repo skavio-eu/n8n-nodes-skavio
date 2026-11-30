@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-skavio",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "n8n node for the Skavio Processing API: invoice data extraction, OCR, transcription, meeting minutes and PDF, Office and image conversion.",
 	"license": "MIT",
 	"homepage": "https://getskavio.com/integrations/n8n/?utm_source=n8n&utm_medium=community_node",
@@ -45,7 +45,7 @@
 		]
 	},
 	"devDependencies": {
-		"@n8n/node-cli": "0.58.8",
+		"@n8n/node-cli": "0.58.9",
 		"eslint": "9.32.0",
 		"prettier": "3.6.2",
 		"release-it": "^21.1.0",
