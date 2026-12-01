@@ -19,7 +19,7 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/skavio-eu/n8n-nodes-skavio.git"
+		"url": "git+https://github.com/skavio-eu/n8n-nodes-skavio.git"
 	},
 	"scripts": {
 		"build": "n8n-node build",
@@ -53,5 +53,8 @@
 	},
 	"peerDependencies": {
 		"n8n-workflow": "*"
+	},
+	"publishConfig": {
+		"access": "public"
 	}
 }
