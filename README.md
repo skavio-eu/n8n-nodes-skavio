@@ -2,6 +2,9 @@
 
 This is an n8n community node. It lets you use the [Skavio](https://getskavio.com/?utm_source=n8n&utm_medium=community_node) Processing API in your n8n workflows: extract invoice data, recognize text (OCR), transcribe audio and video, create meeting minutes, and convert, merge and compress PDF, Office and image files.
 
+Invoice, receipt and bank statement extraction: We process documents issued in the United States and the European Union. Unusable documents (unreadable, rotated or from outside the US and EU) are returned and not charged.
+
+
 [n8n](https://n8n.io/) is a [fair-code licensed](https://docs.n8n.io/sustainable-use-license/) workflow automation platform.
 
 - [Installation](#installation)
