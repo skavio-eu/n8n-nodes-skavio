@@ -103,3 +103,9 @@ npm run dev         # n8n with this node (needs Docker or Podman)
 ## License
 
 [MIT](LICENSE.md)
+
+## Skavio links
+
+- Website: [getskavio.com](https://getskavio.com/?utm_source=github&utm_medium=readme)
+- German-language document tools: [dokutakt.de](https://dokutakt.de/?utm_source=github&utm_medium=readme)
+- Articles: [DEV](https://dev.to/skavioeu) · [Medium](https://medium.com/@skavioeu)
